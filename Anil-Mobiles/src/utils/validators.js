@@ -18,8 +18,19 @@ export function validateOfferForm(data) {
 
   if (!data.productId) errors.productId = "Select a product.";
   if (!data.title?.trim()) errors.title = "Title is required.";
-  if (!data.startDate) errors.startDate = "Start date is required.";
-  if (!data.endDate) errors.endDate = "End date is required.";
+  if (!data.offerPrice || Number(data.offerPrice) <= 0)
+    errors.offerPrice = "Enter a valid offer price.";
+  if (!data.startDateTime)
+    errors.startDateTime = "Start date is required.";
+  if (!data.expiryDateTime)
+    errors.expiryDateTime = "End date is required.";
+  if (
+    data.startDateTime &&
+    data.expiryDateTime &&
+    new Date(data.expiryDateTime) <= new Date(data.startDateTime)
+  ) {
+    errors.expiryDateTime = "End date must be after start date.";
+  }
 
   return errors;
 }

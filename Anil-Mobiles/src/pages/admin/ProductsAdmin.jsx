@@ -98,7 +98,13 @@ export default function ProductsAdmin() {
                   <tr key={p.id}>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
-                        <img src={p.imageUrl} alt={p.name} className="w-10 h-10 rounded-lg object-cover bg-ink-50" />
+                        {p.imageUrl && (
+                          <img
+                            src={p.imageUrl}
+                            alt={p.name}
+                            className="w-10 h-10 rounded-lg object-cover bg-ink-50"
+                          />
+                        )}
                         <span className="font-medium text-ink-800">{p.name}</span>
                       </div>
                     </td>

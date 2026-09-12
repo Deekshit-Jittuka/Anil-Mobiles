@@ -35,12 +35,8 @@ export default function Navbar() {
               {link.label}
             </NavLink>
           ))}
-          <Link
-            to="/owner-login"
-            className="ml-2 px-4 py-2 rounded-lg text-sm font-semibold border border-brand-600 text-brand-700 hover:bg-brand-50 transition-colors"
-          >
-            Owner Login
-          </Link>
+         
+          
         </div>
 
         <button
@@ -74,13 +70,7 @@ export default function Navbar() {
               {link.label}
             </NavLink>
           ))}
-          <Link
-            to="/owner-login"
-            onClick={() => setOpen(false)}
-            className="mt-1 px-3 py-2 rounded-lg text-sm font-semibold border border-brand-600 text-brand-700 text-center"
-          >
-            Owner Login
-          </Link>
+          
         </div>
       )}
     </header>

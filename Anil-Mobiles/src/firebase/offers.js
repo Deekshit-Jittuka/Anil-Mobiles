@@ -36,11 +36,14 @@ export async function fetchAllOffers() {
 export async function fetchActiveFlaggedOffers() {
   const q = query(
     collection(db, OFFERS_COL),
-    where('active', '==', true),
-    orderBy('expiryDateTime', 'asc')
+    where("active", "==", true)
   );
+
   const snap = await getDocs(q);
-  return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+
+  return snap.docs
+    .map((d) => ({ id: d.id, ...d.data() }))
+    .sort((a, b) => a.expiryDateTime.toMillis() - b.expiryDateTime.toMillis());
 }
 
 export async function fetchOffersForProduct(productId) {

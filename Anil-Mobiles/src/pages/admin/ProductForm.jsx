@@ -69,7 +69,7 @@ export default function ProductForm() {
     setImagePreview(URL.createObjectURL(file));
     setUploading(true);
     try {
-      const { url } = await uploadProductImage(file);
+      const url = await uploadProductImage(file);
       setForm((f) => ({ ...f, imageUrl: url }));
       showToast('Image uploaded.');
     } catch (err) {
